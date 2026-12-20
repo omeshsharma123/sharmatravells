@@ -4,8 +4,8 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
+    "dev": "vite web",
+    "build": "node scripts/build-sta-v12.mjs",
     "lint": "eslint .",
     "preview": "vite preview"
   },

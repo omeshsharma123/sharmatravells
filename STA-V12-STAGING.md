@@ -1,0 +1,3 @@
+# STA V12 staging
+
+This branch stages the Version 12 customer-facing preview without changing main. The old source remains in the repository and its original commit is retained by backup-before-sta-v12-2026-12-21. `npm run build` copies the multi-page frontend to dist. The preview retains noindex and review labels until production launch. The owner-only enquiry backend and its private spreadsheet configuration are not copied to this public repo. Without a configured backend, the form falls back to a WhatsApp draft; it does not save an enquiry to the sheet. Production launch requires a decision about lead capture and validation of hosting, SEO redirects and domain deployment.
