@@ -68,14 +68,7 @@ if(quoteBranch){const tag=$('#quote-branch');tag.textContent='Enquiry for the '+
 if(fleet.some(([name])=>name===fromPage))select.value=fromPage;
 function date(s){return s.split('-').reverse().join('/');}
 function time(s){const [h,m]=s.split(':').map(Number);return (h%12||12)+':'+String(m).padStart(2,'0')+(h<12?' AM':' PM')+' IST';}
-const leadNotice=$('#lead-notice'), leadFeedback=$('#lead-feedback'), leadFallback=$('#lead-fallback');
-const submitButton=form.querySelector('button[type="submit"]');
-let capture=false, attempted=null;
-const leadConfig=fetch('/api/enquiries', {cache:'no-store'}).then(r=>r.ok?r.json():{}).then(c=>{
- capture=c.available===true;
- leadNotice.textContent=capture?'We will save your mobile number and trip details so we can reply to this enquiry, then open WhatsApp. Tap Send there to send your message.':'This preview opens WhatsApp only. It does not save your mobile number or trip details to the Enquiries sheet.';
-}).catch(()=>{});
-form.addEventListener('submit',async e=>{
+form.addEventListener('submit',e=>{
  e.preventDefault();
  const data=Object.fromEntries(new FormData(form));
  const raw=(data.mobile||'').trim(), digits=raw.replace(/[^0-9]/g,'');
@@ -97,24 +90,7 @@ form.addEventListener('submit',async e=>{
  lines.push('Passengers: '+data.pax,'Vehicle: '+(data.vehicle||'Please recommend one'),'Please confirm availability and what is included.');
  lines.push('My mobile: '+mobile);
  const wa='https://wa.me/918826712431?text='+encodeURIComponent(lines.join('\n'));
- if(submitButton.disabled)return;
- submitButton.disabled=true;
- leadFallback.hidden=true;leadFeedback.hidden=true;
- await leadConfig;
- if(!capture){submitButton.disabled=false;window.location.assign(wa);return;}
- const quote={mobile,tripType:data.tripType,pickup,destination,pickupDate:data.pickupDate,pickupTime:data.pickupTime,pax:Number(data.pax),vehicle:data.vehicle||'Please recommend one',branch:quoteBranch,query:lines.filter(x=>!x.startsWith('My mobile:')).slice(1).join('\n')};
- const fingerprint=JSON.stringify(quote);
- if(!attempted||attempted.fingerprint!==fingerprint)attempted={fingerprint,id:crypto.randomUUID()};
- leadFeedback.textContent='Saving your enquiry…';leadFeedback.hidden=false;
- try{
-  const saved=await fetch('/api/enquiries',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...quote,id:attempted.id}),signal:AbortSignal.timeout(12000)});
-  if(!saved.ok||!(await saved.json()).saved)throw Error('not saved');
-  leadFeedback.textContent='Enquiry saved. Opening WhatsApp…';window.location.assign(wa);
- }catch{
-  leadFeedback.textContent='We couldn’t confirm that your enquiry was saved. Try again, or open WhatsApp directly.';
-  leadFallback.href=wa;leadFallback.hidden=false;
- }finally{submitButton.disabled=false;}
-
+ window.location.assign(wa);
 });
 syncTrip();
 showFleet('all');

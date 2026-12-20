@@ -1,4 +1,5 @@
-import {rmSync,cpSync} from 'node:fs';
-rmSync('dist',{recursive:true,force:true});
-cpSync('web','dist',{recursive:true});
-console.log('STA v12 preview frontend copied to dist');
+import {rmSync,cpSync,mkdirSync,existsSync,readdirSync} from 'node:fs';
+rmSync('dist',{recursive:true,force:true});mkdirSync('dist',{recursive:true});
+if(existsSync('public'))cpSync('public','dist',{recursive:true});
+for(const entry of readdirSync('web'))cpSync('web/'+entry,'dist/'+entry,{recursive:true});
+console.log('STA v12 WhatsApp production build written to dist');
