@@ -7,3 +7,41 @@
 .vehicle-route-links{margin-top:0.85rem}
 .vehicle-route-links summary{cursor:pointer;font-weight:650}
 .vehicle-route-links .vehicle-pages{margin-top:0.65rem}
+
+/* V13: real vehicle photography, review trust, accessible enquiry layout */
+.hero{background-image:linear-gradient(90deg,#260c0fee 0%,#260c0fbf 52%,#260c0f30),url("assets/fleet/tt26.webp");background-position:center 48%}
+.hero-inner{min-height:450px}
+.quote{background:#fff;padding-block:40px;scroll-margin-top:16px}
+.quote-copy{padding-top:12px}
+.quote-copy h2{font-size:clamp(2rem,4vw,3rem)}
+.quote form{box-shadow:0 8px 26px #39111112}
+.quote form button[type=submit]{width:100%}
+.source-field{grid-column:1/-1}
+.photo-pair{display:grid;grid-template-columns:1fr 1fr;gap:3px;background:#f5eeee;padding:3px;min-width:0}
+.photo-pair.single{grid-template-columns:1fr}
+.photo-pair figure{position:relative;margin:0;min-width:0;overflow:hidden;background:#e9e4e3;display:flex;flex-direction:column}
+.photo-pair img,.vehicle .photo-pair img{width:100%;height:162px;object-fit:cover;mix-blend-mode:normal;display:block}
+.photo-pair figcaption{font-size:12px;font-weight:750;background:#381617;color:white;padding:4px 7px}
+.on-request-panel{min-height:130px;background:#faf6f5;padding:18px;display:grid;align-content:center;border-bottom:1px solid var(--border)}
+.on-request-panel span,.fleet-tag{font-size:.78rem;font-weight:800;letter-spacing:.04em;color:var(--brand)}
+.on-request-panel p{font-size:.88rem;margin:5px 0;color:var(--muted)}
+.detail-vehicle .photo-pair{margin:-24px -24px 18px}
+.detail-vehicle .on-request-panel{margin:-24px -24px 18px}
+.detail-vehicle h3{margin-top:4px}
+.review-card{padding:24px;border:1px solid var(--border);border-radius:14px;background:#fff;box-shadow:0 3px 14px #3911110b}
+.reviews{padding-block:32px 55px}
+.reviews-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
+.review-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:10px;color:var(--muted)}
+.rating-star{color:#bb7900;font-size:1.6rem}
+.review-top strong{font-size:1.28rem;color:var(--ink)}
+.review-card blockquote{margin:12px 0;font-size:1.02rem;font-weight:600}
+.faq-list{margin-top:20px;border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.faq-list details{padding:16px 20px;border-bottom:1px solid var(--border)}
+.faq-list details:last-child{border:none}
+.faq-list summary{font-weight:750;cursor:pointer}
+.faq-list p{margin:8px 0;color:var(--muted)}
+.footer-links{display:grid;gap:8px}
+.footer-links a:last-child{font-size:.9rem;text-decoration:underline}
+@media(max-width:860px){.detail-vehicle .photo-pair,.detail-vehicle .on-request-panel{margin:-17px -17px 15px}}
+@media(max-width:650px){.hero-inner{min-height:0;padding-block:38px}.hero{background-position:center right 37%;background-image:linear-gradient(90deg,#260c0ff5 0%,#260c0fbf 100%),url("assets/fleet/tt26.webp")}.quote{padding-block:30px}.quote-copy{padding:0}.form-grid{grid-template-columns:1fr}.fleet-grid{grid-template-columns:1fr;gap:15px}.photo-pair img,.vehicle .photo-pair img{height:155px}.photo-pair.single img,.vehicle .photo-pair.single img{height:210px;object-fit:contain;background:#eee}.reviews-grid{grid-template-columns:1fr}.review-card{padding:18px}.reviews{padding-block:0 32px}.detail-vehicle .photo-pair,.detail-vehicle .on-request-panel{margin:-17px -17px 15px}}
+.photo-pair img,.vehicle .photo-pair img{object-fit:contain;background:#e9e4e3}

@@ -1,39 +1,153 @@
 'use strict';
 const fleet = [
- ['20-Seater Tempo Traveller','travellers','Tempo Traveller','Groups travelling together on outstation routes.','traveller.webp'],
- ['26-Seater Tempo Traveller','travellers','Tempo Traveller','A larger option for family groups and events.','traveller.webp'],
- ['12-Seater Maharaja Urbania','urbania','Force Urbania','Maharaja seating for smaller groups. Ask us to confirm availability.','traveller.webp'],
- ['16-Seater Force Urbania','urbania','Force Urbania','For groups that want a premium cabin.','traveller.webp'],
- ['Kia Carens','cars','Car with driver','For family rides, airport transfers and short breaks.','sedan.webp'],
- ['Toyota Innova Crysta','cars','Car with driver','A comfortable option for outstation journeys.','sedan.webp'],
- ['Maruti Invicto','cars','Car with driver','A premium option for family and business travel.','sedan.webp'],
- ['12-Seater Maharaja Tempo Traveller','travellers','Tempo Traveller','Maharaja seating for smaller groups.','traveller.webp'],
- ['16-Seater Tempo Traveller','travellers','Tempo Traveller','For medium-sized groups and family trips.','traveller.webp'],
- ['Sedan / Ertiga','cars','Car with driver','Ask us for a match based on passengers and bags.','sedan.webp'],
- ['Premium MUV (Innova Hycross)','cars','On request','Subject to availability. Ask us for a quote.','sedan.webp'],
- ['Mini Bus (27–33 seats)','coaches','On request','For larger groups, functions and organized trips.','bus.webp'],
- ['Luxury Coach (45–53 seats)','coaches','On request','For large groups and events.','bus.webp']
+ [
+  "Kia Carens",
+  "cars",
+  "Car with driver",
+  "Family rides, airport transfers and short breaks.",
+  "carens",
+  "carens_in",
+  true
+ ],
+ [
+  "Toyota Innova Crysta",
+  "cars",
+  "Car with driver",
+  "Comfortable outstation journeys and airport transfers.",
+  "crysta",
+  "",
+  true
+ ],
+ [
+  "Maruti Invicto",
+  "cars",
+  "Car with driver",
+  "Premium family and business travel.",
+  "invicto",
+  "",
+  true
+ ],
+ [
+  "12-Seater Maharaja Tempo Traveller",
+  "travellers",
+  "Tempo Traveller",
+  "Maharaja seats for smaller groups. Confirm luggage fit.",
+  "maharaja",
+  "maharaja_in",
+  true
+ ],
+ [
+  "16-Seater Tempo Traveller",
+  "travellers",
+  "Tempo Traveller",
+  "Medium-sized family and office groups.",
+  "tt16",
+  "tt16_in",
+  true
+ ],
+ [
+  "20-Seater Tempo Traveller",
+  "travellers",
+  "Tempo Traveller",
+  "Group tours, functions and multi-day trips.",
+  "tt20",
+  "tt20_in",
+  true
+ ],
+ [
+  "26-Seater Tempo Traveller",
+  "travellers",
+  "Tempo Traveller",
+  "Large family groups and wedding transport.",
+  "tt26",
+  "tt26_in",
+  true
+ ],
+ [
+  "16-Seater Force Urbania",
+  "urbania",
+  "Force Urbania",
+  "Premium cabin for group airport or outstation travel.",
+  "urbania",
+  "urbania_in",
+  true
+ ],
+ [
+  "12-Seater Maharaja Urbania",
+  "urbania",
+  "On request",
+  "Distinct from our Maharaja Tempo Traveller. Ask us to confirm vehicle and availability.",
+  "",
+  "",
+  false
+ ],
+ [
+  "Sedan / Ertiga",
+  "cars",
+  "On request",
+  "Ask about options for your passengers and bags.",
+  "",
+  "",
+  false
+ ],
+ [
+  "Premium MUV (Innova Hycross)",
+  "cars",
+  "On request",
+  "Subject to availability and an individual quotation.",
+  "",
+  "",
+  false
+ ],
+ [
+  "Mini Bus (27–33 seats)",
+  "coaches",
+  "On request",
+  "Ask us about a larger group vehicle.",
+  "",
+  "",
+  false
+ ],
+ [
+  "Luxury Coach (45–53 seats)",
+  "coaches",
+  "On request",
+  "Ask us about options for large events.",
+  "",
+  "",
+  false
+ ]
 ];
 const $ = (s) => document.querySelector(s), grid = $('#fleet-grid'), form = $('#quote-form'), select = $('#vehicle-select');
 for(const [name] of fleet) select.add(new Option(name,name));
+function fleetPhoto(name,file,label){
+ const fig=document.createElement('figure'), img=document.createElement('img'), cap=document.createElement('figcaption');
+ img.src='assets/fleet/'+file+'.webp';img.alt=name+' actual '+label.toLowerCase();img.loading='lazy';img.decoding='async';cap.textContent='Actual '+label.toLowerCase();
+ fig.append(img,cap);return fig;
+}
 function showFleet(type){
- const items = fleet.filter(x=>type==='all'||x[1]===type);
+ const items = fleet.filter(x=>type==='all'||(type==='request'&&!x[6])||x[1]===type);
  grid.replaceChildren();
- for(const [name,,category,description,image] of items){
+ for(const [name,,category,description,exterior,interior,owned] of items){
   const card=document.createElement('article');card.className='vehicle';
-  const visual=document.createElement('div');visual.className='visual';
-  const img=document.createElement('img');img.src='assets/'+image;img.alt='';img.loading='lazy';visual.append(img);card.append(visual);
+  const visual=document.createElement('div');
+  if(owned){visual.className='photo-pair'+(interior?'':' single');visual.append(fleetPhoto(name,exterior,'Exterior'));if(interior)visual.append(fleetPhoto(name,interior,'Cabin'));}
+  else {visual.className='on-request-panel';const badge=document.createElement('span');badge.textContent='ON REQUEST';const note=document.createElement('p');note.textContent='Photo and availability confirmed in your quote.';visual.append(badge,note);}
+  card.append(visual);
   const content=document.createElement('div');content.className='vehicle-content';
-  const label=document.createElement('p');label.className='small';label.textContent=category;
+  const label=document.createElement('p');label.className='small';label.textContent=category+(owned?' · STA fleet':'');
   const h=document.createElement('h3');h.textContent=name;
   const text=document.createElement('p');text.textContent=description;
   const a=document.createElement('a');a.className='btn outline';a.href='#quote';a.textContent='Get a quote';a.setAttribute('aria-label','Get a quote for '+name);a.addEventListener('click',()=>{select.value=name;});
   content.append(label,h,text,a);card.append(content);grid.append(card);
  }
- $('#fleet-count').textContent=items.length+' options · Category images shown';
+ const owned=items.filter(x=>x[6]).length;$('#fleet-count').textContent=owned+' STA fleet options · '+(items.length-owned)+' on request';
 }
 document.querySelectorAll('[data-filter]').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));showFleet(btn.dataset.filter);}));
 const start=form.elements.pickupDate,end=form.elements.returnDate;
+const parts=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).map(x=>[x.type,x.value]));
+const todayIST=parts.year+'-'+parts.month+'-'+parts.day;
+start.min=todayIST;
 const trip=form.elements.tripType, journey=form.elements.journey;
 const airportDirection=form.elements.airportDirection;
 function toggleField(id,input,visible){$(id).hidden=!visible;input.disabled=!visible;}
@@ -57,6 +171,9 @@ trip.addEventListener('change',syncTrip);journey.addEventListener('change',syncT
 start.addEventListener('change',syncTrip);end.addEventListener('input',()=>end.setCustomValidity(''));
 const params=new URLSearchParams(window.location.search);
 const fromPage=params.get('vehicle');
+const sourceField=document.querySelector('#lead-source');
+const sourceOptions=['Google Maps','Instagram Reel','Instagram Post','Instagram (unsure)','Website','Referral','Repeat customer','Travel Agent','Other','Unknown'];
+if(sourceField&&window.staLeadSource&&sourceOptions.includes(window.staLeadSource))sourceField.value=window.staLeadSource;
 const routeSlug=params.get('route');
 const routeDestination=routeSlug==='delhi-to-manali'?'Manali':routeSlug==='delhi-to-haridwar-rishikesh'?'Haridwar / Rishikesh':routeSlug==='delhi-to-dehradun'?'Dehradun':'';
 if(routeDestination){trip.value='Outstation';form.elements.destination.value=routeDestination;if(params.get('journey')==='one-way')journey.value='One way';}
@@ -68,6 +185,9 @@ if(quoteBranch){const tag=$('#quote-branch');tag.textContent='Enquiry for the '+
 if(fleet.some(([name])=>name===fromPage))select.value=fromPage;
 function date(s){return s.split('-').reverse().join('/');}
 function time(s){const [h,m]=s.split(':').map(Number);return (h%12||12)+':'+String(m).padStart(2,'0')+(h<12?' AM':' PM')+' IST';}
+const leadNotice=$('#lead-notice'), leadFeedback=$('#lead-feedback'), leadFallback=$('#lead-fallback');
+const submitButton=form.querySelector('button[type="submit"]');
+leadNotice.textContent='Your details open in WhatsApp. Tap Send there to share them with us. The form does not save to our enquiry register automatically.';
 form.addEventListener('submit',e=>{
  e.preventDefault();
  const data=Object.fromEntries(new FormData(form));
@@ -75,6 +195,7 @@ form.addEventListener('submit',e=>{
  const mobile=/^[6-9][0-9]{9}$/.test(digits)?'+91'+digits:/^91[6-9][0-9]{9}$/.test(digits)?'+'+digits:raw.startsWith('+')&&/^[1-9][0-9]{7,14}$/.test(digits)?'+'+digits:'';
  if(!mobile){const f=form.elements.mobile;f.setCustomValidity('Enter a mobile number, including the country code if outside India.');f.reportValidity();f.addEventListener('input',()=>f.setCustomValidity(''),{once:true});return;}
 
+ if(start.value&&start.value<todayIST){start.setCustomValidity('Pickup date must be today or later.');start.reportValidity();start.addEventListener('input',()=>start.setCustomValidity(''),{once:true});return;}
  const round=data.tripType==='Outstation'&&data.journey==='Round trip';
  if(round&&(!end.value||end.value<start.value)){end.setCustomValidity('Return date must be on or after pickup date.');end.reportValidity();return;}
  const airport=data.tripType==='Airport', airportPickup=airport&&data.airportDirection==='Pickup';
@@ -88,8 +209,10 @@ form.addEventListener('submit',e=>{
  if(quoteBranch)lines.splice(1,0,'Branch: '+quoteBranch);
  if(round)lines.push('Return date: '+date(data.returnDate));
  lines.push('Passengers: '+data.pax,'Vehicle: '+(data.vehicle||'Please recommend one'),'Please confirm availability and what is included.');
- lines.push('My mobile: '+mobile);
+ const leadSource=sourceOptions.includes(data.leadSource)?data.leadSource:(sourceOptions.includes(window.staLeadSource)?window.staLeadSource:'Website');
+ lines.push('Lead source: '+leadSource,'My mobile: '+mobile);
  const wa='https://wa.me/918826712431?text='+encodeURIComponent(lines.join('\n'));
+ window.staTrack?.('quote_whatsapp_continue',{trip_type:data.tripType,vehicle:data.vehicle||'Please recommend one',branch:quoteBranch||'Unselected',lead_source:leadSource});
  window.location.assign(wa);
 });
 syncTrip();
