@@ -139,7 +139,10 @@ function showFleet(type){
   const h=document.createElement('h3');h.textContent=name;
   const text=document.createElement('p');text.textContent=description;
   const a=document.createElement('a');a.className='btn outline';a.href='#quote';a.textContent='Get a quote';a.setAttribute('aria-label','Get a quote for '+name);a.addEventListener('click',()=>{select.value=name;});
-  content.append(label,h,text,a);card.append(content);grid.append(card);
+  const contacts=document.createElement('div');contacts.className='vehicle-contact';
+  const call=document.createElement('a');call.className='btn outline';call.href='tel:+918826712431';call.textContent='Call';call.setAttribute('aria-label','Call about '+name);
+  const wa=document.createElement('a');wa.className='btn whatsapp';wa.href=window.staVehicleWhatsApp?.(name)||'https://wa.me/918826712431?text='+encodeURIComponent('Hello Sharma Travel Agents, I’d like a vehicle quote.\nVehicle: '+name+'\nLead source: Website\nPlease confirm availability and what is included.');wa.textContent='WhatsApp';wa.setAttribute('aria-label','WhatsApp about '+name);
+  contacts.append(call,wa);content.append(label,h,text,a,contacts);card.append(content);grid.append(card);
  }
  const owned=items.filter(x=>x[6]).length;$('#fleet-count').textContent=owned+' STA fleet options · '+(items.length-owned)+' on request';
 }

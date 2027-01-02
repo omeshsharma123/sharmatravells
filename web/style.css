@@ -45,3 +45,16 @@
 @media(max-width:860px){.detail-vehicle .photo-pair,.detail-vehicle .on-request-panel{margin:-17px -17px 15px}}
 @media(max-width:650px){.hero-inner{min-height:0;padding-block:38px}.hero{background-position:center right 37%;background-image:linear-gradient(90deg,#260c0ff5 0%,#260c0fbf 100%),url("assets/fleet/tt26.webp")}.quote{padding-block:30px}.quote-copy{padding:0}.form-grid{grid-template-columns:1fr}.fleet-grid{grid-template-columns:1fr;gap:15px}.photo-pair img,.vehicle .photo-pair img{height:155px}.photo-pair.single img,.vehicle .photo-pair.single img{height:210px;object-fit:contain;background:#eee}.reviews-grid{grid-template-columns:1fr}.review-card{padding:18px}.reviews{padding-block:0 32px}.detail-vehicle .photo-pair,.detail-vehicle .on-request-panel{margin:-17px -17px 15px}}
 .photo-pair img,.vehicle .photo-pair img{object-fit:contain;background:#e9e4e3}
+
+/* Quick enquiry and direct, vehicle-specific contact actions */
+.whatsapp{background:#17673a;color:#fff;border-color:#17673a}
+.whatsapp:hover{background:#10512c}
+.vehicle-contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:12px}
+.vehicle-contact .btn,.vehicle-content .vehicle-contact .btn{margin:0;align-self:stretch;min-width:0;padding-inline:8px}
+.quick-enquiry{margin-top:24px;padding:18px;background:var(--soft);border:1px solid var(--border);border-radius:12px;scroll-margin-top:16px}
+.quick-enquiry h2{font-size:1.65rem}.quick-enquiry>p{color:var(--muted);margin:8px 0 0}
+.quick-enquiry .form-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.quick-enquiry form,.quote .quick-enquiry form{background:transparent;border:0;padding:10px 0 0;box-shadow:none}
+.quick-enquiry .small{font-size:.82rem}
+.detailed-title{margin-bottom:18px}
+@media(max-width:650px){.quick-enquiry{padding:14px}.quick-enquiry .form-grid{grid-template-columns:1fr;gap:9px}.quick-enquiry .btn{width:100%}.vehicle-contact .btn{font-size:.9rem}}
